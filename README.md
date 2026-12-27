@@ -22,6 +22,7 @@ python3 -m http.server 8000
 ## Editing content
 
 - **Project text and bullets:** the `P` array near the top of `app.js`. Each entry has a `k` key such as `p-rocky`, tags, a status, advancement bullets and an optional `desc` block (a "why I built it" paragraph, stat tiles and an event call-to-action).
+- **Highlight project:** the `P` entry with `hi:true` gets the large card above the project grid. Move the flag to change it (one project at a time).
 - **Experience and skills:** the `X` and `SK` arrays in `app.js`.
 - **Covers and galleries:** put the file in `media/<project>/` and list it in `data/media.js`. A `covers` entry sets the square cover image. A `gallery` entry has a `src`, a `type` of `image` or `video`, and a `cap` caption. Gallery order is the array order.
 - **Jukebox discs and slideshow:** the home-page window has three discs (Hackathons, In the lab, Friends & travel), the `M` array in `app.js`. Each disc's `set` names a list under `life` in `data/media.js` (`hack`, `lab`, `friends`); those items (`src`, `type`, `cap`) are the slides, files live in `media/life/`. The photo in the middle of a disc is the `covers` entry `m-1` to `m-3`. Playing a disc drops the window below the title and plays that slideshow.

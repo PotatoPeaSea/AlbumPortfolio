@@ -132,6 +132,12 @@ section.sec{padding-block:60px;border-top:1px solid var(--line);scroll-margin-to
 .dh .showall{background:none;border:0;color:var(--muted);font:700 15px var(--f-ui);padding:6px 4px}
 .dh .showall:hover{color:var(--fg);text-decoration:underline}
 .sub{color:var(--muted);max-width:62ch;margin-bottom:18px}
+/* highlight project: the large card above the grid */
+.feat{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:34px;padding:22px;background:var(--surface);border:2px solid var(--line)}
+.feat[hidden]{display:none}
+.feat h3{font:700 clamp(28px,4vw,44px)/1.05 var(--f-px);margin:8px 0 10px}
+.feat .tags{font:500 14px var(--f-mono);color:#a9b4c2}
+.feat p{margin:14px 0 20px;max-width:58ch;color:#c9d3df}
 .chips2{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
 .chips2 button{background:var(--surface2);border:2px solid var(--line);color:var(--fg);padding:8px 20px;font:500 15px var(--f-ui);border-radius:2px}
 .chips2 button:hover{border-color:#44546a}
@@ -258,6 +264,7 @@ footer{padding-block:34px 60px;color:var(--muted);font:500 13px var(--f-mono);bo
   .win{justify-self:stretch;max-width:none}
   .stats{grid-template-columns:1fr 1fr}
   .job,.edu{grid-template-columns:1fr}
+  .feat{grid-template-columns:1fr;gap:22px;padding:16px}
   .ah{grid-template-columns:1fr}.ah .acv{max-width:320px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cloud,.scene .stars i.tw,.jb.hit .cube,.note,.advlist li{animation:none}.fly,.jb,.cv,.play,.show,.show figure{transition:none}}

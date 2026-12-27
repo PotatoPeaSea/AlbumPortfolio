@@ -6,6 +6,15 @@
 
   /* ---------- data (from the master project and experience files) ---------- */
   var P=[
+   {k:'p-vinyl',hi:true,t:'Pseudo Vinyl MP3 Player',c:'#ff7a45',ink:'#16131f',g:'vinyl',cat:['hw','sw'],yr:'2026',tags:'ESP32 · FreeRTOS · KiCad · LVGL',st:'In progress',link:'https://github.com/PotatoPeaSea/Pseudo-Vinyl-MP3-Player',
+    note:'The v3 board is built and working, and power optimization is next. A larger integrated version with wired audio is designed and routed but not built yet.',
+    b:['Built a battery-powered Bluetooth music player end to end: FreeRTOS firmware, a custom PCB, a 3D-printed enclosure designed in Fusion 360, and a desktop tool that prepares album art for the device.',
+       'Wrote C++ FreeRTOS firmware for an ESP32 that decodes MP3s from an SD card with the Helix decoder and streams them over Bluetooth A2DP to wireless earbuds and speakers, with auto-reconnect to the last paired device.',
+       'Split the firmware across both cores, with audio decode and the Bluetooth stack on one and the LVGL UI and input handling on the other, joined by a PCM ring buffer, and used the module\'s PSRAM for buffers.',
+       'Drove a 240x240 circular GC9A01 display with LVGL to spin the current album art like a vinyl record, with a progress ring, at a 30 Hz refresh rate.',
+       'Designed a custom PCB in KiCad with a TP4056 USB-C Li-ion charger, NTC battery-temperature sensing, LDO regulation, status LEDs, a display connector, buttons and a rotary encoder, so the device can run from USB power while charging.',
+       'Designed a larger, integrated 4-layer version of the v3 board in KiCad around an ESP32-WROVER module with 8 MB PSRAM, adding a microSD slot, a PCM5102A DAC and TPA6132A2 headphone amp driving USB-C analog and 3.5 mm outputs, MCP73831 charging with load sharing, a MAX17048 fuel gauge and flashing over USB-C. The layout passes KiCad design-rule and schematic checks and has not been fabricated yet.',
+       'Built a Python desktop tool (CLI and drag-and-drop GUI) that extracts embedded album art from MP3s and converts it to display-ready RGB565 binaries, so the ESP32 never decodes JPEG or PNG.']},
    {k:'p-rocky',t:'Rocky Five-Leg Walker',c:'#3fd1a1',ink:'#0f2a22',g:'rocky',cat:['hw','ml'],yr:'2026',tags:'KiCad · MuJoCo · PPO · Fusion 360',st:'Design + simulation',link:'https://github.com/PotatoPeaSea/Rocky',
     desc:{why:'I wanted to build a cool robot, but I did not have the money for the full build, so I simulated everything. It also gave me an excuse to write the controls stack and dip my hands into reinforcement learning.',
       stats:[['300 M','training steps, all in simulation'],['98%','success on 5 cm rocks, in simulation']]},
@@ -27,15 +36,6 @@
        'Lets users map out lights in 3D and assign color patterns from a video.',
        'Continuously improved the software based on the event director\'s needs and vision.',
        'Used to coordinate the opening set for an event with 250+ attendees.']},
-   {k:'p-vinyl',t:'Pseudo Vinyl MP3 Player',c:'#ff7a45',ink:'#16131f',g:'vinyl',cat:['hw','sw'],yr:'2026',tags:'ESP32 · FreeRTOS · KiCad · LVGL',st:'In progress',link:'https://github.com/PotatoPeaSea/Pseudo-Vinyl-MP3-Player',
-    note:'The v1 prototype board is built and working. A v3 integrated board with wired audio is designed and routed but not built yet, and its firmware is next.',
-    b:['Built a battery-powered Bluetooth music player end to end: FreeRTOS firmware, a custom PCB, a 3D-printed enclosure designed in Fusion 360, and a desktop tool that prepares album art for the device.',
-       'Wrote C++ FreeRTOS firmware for an ESP32 that decodes MP3s from an SD card with the Helix decoder and streams them over Bluetooth A2DP to wireless earbuds and speakers, with auto-reconnect to the last paired device.',
-       'Split the firmware across both cores, with audio decode and the Bluetooth stack on one and the LVGL UI and input handling on the other, joined by a PCM ring buffer, and used the module\'s PSRAM for buffers.',
-       'Drove a 240x240 circular GC9A01 display with LVGL to spin the current album art like a vinyl record, with a progress ring, at a 30 Hz refresh rate.',
-       'Designed a custom PCB in KiCad with a TP4056 USB-C Li-ion charger, NTC battery-temperature sensing, LDO regulation, status LEDs, a display connector, buttons and a rotary encoder, so the device can run from USB power while charging.',
-       'Designed a v3 integrated 4-layer board in KiCad around an ESP32-WROVER module with 8 MB PSRAM, adding a microSD slot, a PCM5102A DAC and TPA6132A2 headphone amp driving USB-C analog and 3.5 mm outputs, MCP73831 charging with load sharing, a MAX17048 fuel gauge and flashing over USB-C. The layout passes KiCad design-rule and schematic checks and has not been fabricated yet.',
-       'Built a Python desktop tool (CLI and drag-and-drop GUI) that extracts embedded album art from MP3s and converts it to display-ready RGB565 binaries, so the ESP32 never decodes JPEG or PNG.']},
    {k:'p-booth',t:'Selphy Photobooth',c:'#f4d35e',ink:'#2a2100',g:'booth',cat:['hw','sw'],yr:'2026',tags:'Raspberry Pi 5 · CUPS · Next.js · gphoto2',st:'Shipped, still developing',link:'https://github.com/PotatoPeaSea/selphy-photobooth',
     desc:{why:'I built this because I really like photobooths and taking photos with my friends, but public ones are always expensive and commercial solutions cost too much.',
       stats:[['Under $150','in materials'],['~$0.50','per print']],
@@ -389,8 +389,15 @@
   function renderChips(){
     chipsEl.innerHTML=FILT.map(function(f){return '<button type="button" data-f="'+f[0]+'" aria-pressed="'+(f[0]===filt)+'">'+f[1]+'</button>';}).join('');
   }
+  /* the project marked hi:true gets the large card above the grid, so 'Popular' leaves it out */
+  function renderFeat(){
+    var p=P.filter(function(x){return x.hi;})[0], el=$('#feat'); el.hidden=!p; if(!p)return;
+    el.innerHTML='<button class="cvbtn" type="button" data-i="'+P.indexOf(p)+'" aria-label="Open '+esc(p.t)+'"><span class="cv">'+coverInner(p)+'<span class="play" aria-hidden="true">▶</span></span></button>'+
+      '<div class="ftxt"><span class="eyebrow">Highlight project</span><h3>'+esc(p.t)+'</h3><div class="tags">'+esc(p.tags)+'</div><p>'+esc(p.b[0])+'</p>'+
+      '<button class="btn" type="button" data-i="'+P.indexOf(p)+'">See the project →</button></div>';
+  }
   function renderCards(){
-    var list=visible(), shown=showAll?list:list.slice(0,4);
+    var list=visible().filter(function(p){return !(p.hi&&filt==='all');}), shown=showAll?list:list.slice(0,4);
     cardsEl.innerHTML=shown.map(function(p){
       var i=P.indexOf(p);
       return '<article class="card"><button class="cvbtn" type="button" data-i="'+i+'" aria-label="Open '+esc(p.t)+'"><span class="cv">'+coverInner(p)+'<span class="play" aria-hidden="true">▶</span></span></button>'+
@@ -477,6 +484,9 @@
   cardsEl.addEventListener('click',function(e){
     var b=e.target.closest('.cvbtn'); if(b)openAlbum(parseInt(b.dataset.i,10));
   });
+  $('#feat').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(b)openAlbum(parseInt(b.dataset.i,10));
+  });
   albumEl.addEventListener('click',function(e){
     if(e.target.closest('#back'))closeAlbum();
     else if(e.target.closest('#prev')){openIdx=(openIdx+P.length-1)%P.length;renderAlbum();}
@@ -506,6 +516,6 @@
   });
 
   /* ---------- start ---------- */
-  renderChips(); renderCards(); renderTray(); renderCap();
+  renderChips(); renderFeat(); renderCards(); renderTray(); renderCap();
   renderTray();renderCap();
 })();

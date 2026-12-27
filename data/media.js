@@ -163,7 +163,7 @@ window.PORTFOLIO_MEDIA = {
     "m-2": "media/life/lab/02-bench-work-in-cleanroom-gear.jpg",
     "m-3": "media/life/friends/10-golden-gate-at-sunset.jpg",
     "p-voice": "media/voice-agent/01-pipeline-overview-speech-in-llm-speech-out-with-.png",
-    "p-vinyl": "media/pseudo-vinyl/01-3d-render-of-the-enclosure-assembled.png",
+    "p-vinyl": "media/pseudo-vinyl/cover.jpg",
     "p-tele": "media/telebuddy/03-the-leader-arm-3d-printed-with-a-rotary-encoder-.jpg",
     "p-rocky": "media/rocky/cover.webp",
     "p-llm": "media/llm-deployment/01-architecture-overview-two-npu-runtimes-behind-on.png",
@@ -187,39 +187,49 @@ window.PORTFOLIO_MEDIA = {
     ],
     "p-vinyl": [
       {
-        "src": "media/pseudo-vinyl/01-3d-render-of-the-enclosure-assembled.png",
+        "src": "media/pseudo-vinyl/08-the-assembled-player-playing-a-track-beside-a-bl.jpg",
         "type": "image",
-        "cap": "3D render of the enclosure, assembled"
+        "cap": "The assembled player, playing a track beside a Bluetooth speaker"
       },
       {
-        "src": "media/pseudo-vinyl/02-exploded-view-buttons-lid-and-case.png",
+        "src": "media/pseudo-vinyl/09-inside-the-case-custom-pcb-round-display-and-kno.jpg",
         "type": "image",
-        "cap": "Exploded view: buttons, lid and case"
+        "cap": "Inside the case: custom PCB, round display, knob and USB-C port"
       },
       {
-        "src": "media/pseudo-vinyl/03-top-view-two-buttons-and-the-round-display-windo.png",
+        "src": "media/pseudo-vinyl/10-cad-render-of-the-v3-enclosure-assembled.png",
         "type": "image",
-        "cap": "Top view: two buttons and the round display window"
+        "cap": "CAD render of the v3 enclosure, without the screen cover"
       },
       {
-        "src": "media/pseudo-vinyl/04-kicad-schematic-of-the-player-s-pcb.png",
+        "src": "media/pseudo-vinyl/11-exploded-view-of-the-v3-player.png",
         "type": "image",
-        "cap": "KiCad schematic of the player's PCB"
+        "cap": "Exploded view: knob, buttons, lid, display, PCB, battery and case"
+      },
+      {
+        "src": "media/pseudo-vinyl/12-3d-render-of-the-v3-pcb.png",
+        "type": "image",
+        "cap": "3D render of the v3 PCB"
+      },
+      {
+        "src": "media/pseudo-vinyl/13-kicad-schematic-of-the-v3-pcb.png",
+        "type": "image",
+        "cap": "KiCad schematic of the v3 PCB"
       },
       {
         "src": "media/pseudo-vinyl/05-v3-board-render-with-the-display-fitted.png",
         "type": "image",
-        "cap": "v3 integrated board render with the round display fitted (designed, not built yet)"
+        "cap": "Integrated board with wired audio, display fitted (designed, not built yet)"
       },
       {
         "src": "media/pseudo-vinyl/06-v3-board-top-view.png",
         "type": "image",
-        "cap": "v3 board top view: WROVER module, microSD, DAC and headphone amp"
+        "cap": "Integrated board top view: WROVER module, microSD, DAC and headphone amp"
       },
       {
         "src": "media/pseudo-vinyl/07-v3-board-kicad-schematic.png",
         "type": "image",
-        "cap": "KiCad schematic of the v3 integrated board"
+        "cap": "KiCad schematic of the integrated board"
       }
     ],
     "p-tele": [
