@@ -12,8 +12,8 @@
        'Wrote C++ FreeRTOS firmware for an ESP32 that decodes MP3s from an SD card with the Helix decoder and streams them over Bluetooth A2DP to wireless earbuds and speakers, with auto-reconnect to the last paired device.',
        'Split the firmware across both cores, with audio decode and the Bluetooth stack on one and the LVGL UI and input handling on the other, joined by a PCM ring buffer, and used the module\'s PSRAM for buffers.',
        'Drove a 240x240 circular GC9A01 display with LVGL to spin the current album art like a vinyl record, with a progress ring, at a 30 Hz refresh rate.',
-       'Designed a custom PCB in KiCad with a TP4056 USB-C Li-ion charger, NTC battery-temperature sensing, LDO regulation, status LEDs, a display connector, buttons and a rotary encoder, so the device can run from USB power while charging.',
-       'Designed a larger, integrated 4-layer version of the v3 board in KiCad around an ESP32-WROVER module with 8 MB PSRAM, adding a microSD slot, a PCM5102A DAC and TPA6132A2 headphone amp driving USB-C analog and 3.5 mm outputs, MCP73831 charging with load sharing, a MAX17048 fuel gauge and flashing over USB-C. The layout passes KiCad design-rule and schematic checks and has not been fabricated yet.',
+       'Designed the custom 2-layer PCB (v3) in KiCad around an ESP32-WROVER module, with a TP4056 USB-C Li-ion charger, cell protection, LDO regulation, a USB-UART bridge for flashing, a microSD slot, status LEDs, a display connector, buttons and a rotary encoder, so the device can run from USB power while charging.',
+       'Designed a larger, integrated version of the board in KiCad around an ESP32-WROVER module with 8 MB PSRAM, adding a microSD slot, a PCM5102A DAC and TPA6132A2 headphone amp driving USB-C analog and 3.5 mm outputs, MCP73831 charging with load sharing, a MAX17048 fuel gauge and flashing over USB-C. The layout passes KiCad design-rule and schematic checks and has not been fabricated yet.',
        'Built a Python desktop tool (CLI and drag-and-drop GUI) that extracts embedded album art from MP3s and converts it to display-ready RGB565 binaries, so the ESP32 never decodes JPEG or PNG.']},
    {k:'p-rocky',t:'Rocky Five-Leg Walker',c:'#3fd1a1',ink:'#0f2a22',g:'rocky',cat:['hw','ml'],yr:'2026',tags:'KiCad · MuJoCo · PPO · Fusion 360',st:'Design + simulation',link:'https://github.com/PotatoPeaSea/Rocky',
     desc:{why:'I wanted to build a cool robot, but I did not have the money for the full build, so I simulated everything. It also gave me an excuse to write the controls stack and dip my hands into reinforcement learning.',
@@ -174,8 +174,8 @@
   ];
   var SK=[
    ['Languages',['C','C++','Python','Java']],
-   ['Technologies',['Microcontrollers','Embedded Linux','FreeRTOS','Yocto','CMake','GCC','Git','GitLab CI/CD','HIL Testing','JTAG','Code Composer Studio','DMA','SPI','I2S','I2C','UART','TCP','UDP','Bluetooth','Android','Qualcomm SNPE','OpenCV','Qt','KiCad','Oscilloscopes','Logic Analyzers']],
-   ['Concepts',['Embedded Systems','RTOS','Firmware','Device Drivers','Bootloaders','Code Review','Root Cause Analysis','Model Quantization','PCB Design','PID Control','CAD','Computer Vision','Data Analysis','Machine Learning','Forward Kinematics']]
+   ['Technologies',['Microcontrollers','Embedded Linux','FreeRTOS','Communication Protocols','Hardware Debugging','Lab Equipment','Git','CI/CD','Android','OpenCV','KiCad']],
+   ['Concepts',['Embedded Systems','Hardware Design','Robotics','Control Systems','Computer Vision','Machine Learning','Data Analysis']]
   ];
 
   /* ---------- glyphs for placeholder art ---------- */
